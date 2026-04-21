@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kingstone College — Excellence in Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:       #1A52C7;
+      --primary-dark:  #1240A8;
+      --primary-light: #e8effe;
+      --accent:        #F0A500;
+      --accent-dark:   #d9920a;
+      --accent-light:  #fff8e6;
+      --gold:          #F0A500;
+      --dark:          #0f1c2e;
+      --body:          #f4f6fb;
+      --text:          #1a1f2e;
+      --muted:         #5a6380;
+      --white:         #ffffff;
+      --radius:        14px;
+      --shadow:        0 6px 30px rgba(0,0,0,.10);
+      --shadow-lg:     0 16px 60px rgba(0,0,0,.14);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--body);
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITY ─────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-top: .6rem;
+      max-width: 560px;
+    }
+    .chip {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .35rem .9rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .85rem 2rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: all .25s;
+      text-decoration: none;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(26,82,199,.35);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,82,199,.45); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(240,165,0,.45);
+    }
+    .btn-accent:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(240,165,0,.55); }
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.55);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.9); }
+
+    /* ─── REVEAL ANIMATION ────────────────────── */
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── NAVBAR ──────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.1rem 0;
+      transition: background .35s, box-shadow .35s, padding .35s;
+    }
+    #navbar.scrolled {
+      background: rgba(15,28,46,.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,.25);
+      padding: .75rem 0;
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: .85rem; text-decoration: none; }
+    .nav-logo-icon {
+      width: 44px; height: 44px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; color: #fff; font-weight: 900;
+      font-family: 'Playfair Display', serif;
+    }
+    .nav-logo-text { color: #fff; }
+    .nav-logo-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; display: block; line-height: 1.1; }
+    .nav-logo-tag { font-size: .68rem; opacity: .7; letter-spacing: .07em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,.8); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { display: flex; align-items: center; gap: 1rem; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; color: #fff; font-size: 1.4rem; }
+    @media(max-width:900px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: block; }
+      .nav-links.open, .nav-cta.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 70px; left: 0; right: 0;
+        background: rgba(15,28,46,.98);
+        padding: 2rem; gap: 1.5rem;
+        align-items: flex-start;
+        backdrop-filter: blur(16px);
+      }
+      .nav-cta.open { top: auto; position: static; padding: 0; background: none; }
+    }
+
+    /* ─── HERO SLIDESHOW ──────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* slides container */
+    .slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.4s ease-in-out;
+      animation: none;
+    }
+    .slide.active {
+      opacity: 1;
+    }
+    /* Ken Burns — each slide gets a different zoom/pan */
+    .slide:nth-child(1).active  { animation: kb1 8s ease-out forwards; }
+    .slide:nth-child(2).active  { animation: kb2 8s ease-out forwards; }
+    .slide:nth-child(3).active  { animation: kb3 8s ease-out forwards; }
+    .slide:nth-child(4).active  { animation: kb4 8s ease-out forwards; }
+    .slide:nth-child(5).active  { animation: kb5 8s ease-out forwards; }
+    .slide:nth-child(6).active  { animation: kb6 8s ease-out forwards; }
+
+    @keyframes kb1 { from { transform: scale(1)    translate(0,0);      } to { transform: scale(1.10) translate(-2%,-1%);  } }
+    @keyframes kb2 { from { transform: scale(1.08) translate(-2%,0);    } to { transform: scale(1)    translate(0,0);       } }
+    @keyframes kb3 { from { transform: scale(1)    translate(2%,1%);    } to { transform: scale(1.10) translate(-1%,-2%);  } }
+    @keyframes kb4 { from { transform: scale(1.06) translate(1%,-1%);   } to { transform: scale(1)    translate(0,0);       } }
+    @keyframes kb5 { from { transform: scale(1)    translate(-1%,2%);   } to { transform: scale(1.10) translate(1%,-1%);   } }
+    @keyframes kb6 { from { transform: scale(1.05) translate(1%,1%);    } to { transform: scale(1)    translate(-1%,0);     } }
+
+    /* dark overlay */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        160deg,
+        rgba(10,20,60,.58) 0%,
+        rgba(20,55,160,.38) 50%,
+        rgba(10,20,60,.55) 100%
+      );
+    }
+
+    /* bottom fade into page body */
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 160px;
+      z-index: 2;
+      background: linear-gradient(to top, var(--body), transparent);
+    }
+
+    /* ── hero text ── */
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 820px;
+      padding: 0 24px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.25);
+      color: rgba(255,255,255,.90);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .45rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 1.8rem;
+      backdrop-filter: blur(6px);
+    }
+    .hero-eyebrow i { font-size: .7rem; opacity: .7; }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.08;
+      margin-bottom: 1.6rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,.55), 0 8px 40px rgba(0,0,0,.40);
+    }
+    .hero-title .line-accent {
+      color: #fff;
+      display: block;
+    }
+    .hero-title .line-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .hero-title .line-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; left: 0; right: 0;
+      height: 3px;
+      background: rgba(255,255,255,.35);
+      border-radius: 2px;
+    }
+    .hero-desc {
+      font-size: clamp(.95rem, 2vw, 1.15rem);
+      color: rgba(255,255,255,.90);
+      line-height: 1.75;
+      margin-bottom: 2.8rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      text-shadow: 0 1px 6px rgba(0,0,0,.5);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* ── hero mini stats bar ── */
+    .hero-stats {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      gap: 0;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 100px;
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .hero-stat {
+      padding: .85rem 2rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.12);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+    .hero-stat span { font-size: .72rem; color: rgba(255,255,255,.65); letter-spacing: .05em; text-transform: uppercase; margin-top: .2rem; display: block; }
+    @media(max-width:600px) {
+      .hero-stats { display: none; }
+    }
+
+    /* ── slide dots ── */
+    .slide-dots {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      gap: .55rem;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 100px;
+      background: rgba(255,255,255,.35);
+      cursor: pointer;
+      transition: background .3s, width .3s;
+      border: none;
+    }
+    .dot.active { background: #fff; width: 26px; }
+
+    /* ─── STATS BAR ───────────────────────────── */
+    #stats { background: var(--dark); padding: 3.5rem 0; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-item { padding: 1rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label { color: rgba(255,255,255,.65); font-size: .9rem; margin-top: .4rem; }
+    .stat-divider { width: 1px; background: rgba(255,255,255,.1); align-self: stretch; }
+    @media(max-width:700px){ .stats-grid { grid-template-columns: repeat(2,1fr); } .stat-divider { display: none; } }
+
+    /* ─── ABOUT ───────────────────────────────── */
+    #about { padding: 7rem 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-wrap { position: relative; }
+    .about-img-main { width: 100%; height: 480px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+    .about-img-badge {
+      position: absolute; bottom: -24px; right: -24px;
+      background: var(--accent); color: #fff;
+      padding: 1.5rem; border-radius: var(--radius);
+      box-shadow: var(--shadow); text-align: center; min-width: 140px;
+    }
+    .about-img-badge strong { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; }
+    .about-img-badge span { font-size: .82rem; opacity: .9; }
+    .about-points { margin-top: 2rem; display: flex; flex-direction: column; gap: .9rem; }
+    .about-point {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem; border-radius: 10px;
+      background: var(--white); box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .about-point-icon {
+      width: 42px; height: 42px; min-width: 42px;
+      background: var(--accent-light); color: var(--accent);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .about-point h4 { font-size: .95rem; font-weight: 600; margin-bottom: .2rem; }
+    .about-point p { font-size: .85rem; color: var(--muted); }
+    @media(max-width:860px){ .about-grid { grid-template-columns: 1fr; gap: 3rem; } .about-img-badge { right: 12px; } }
+
+    /* ─── FACILITIES ──────────────────────────── */
+    #facilities { padding: 7rem 0; background: #edf1fb; }
+    .facilities-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3.5rem; }
+    .facility-card {
+      background: var(--white); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .facility-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .facility-img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .facility-body { padding: 1.5rem; }
+    .facility-icon {
+      width: 46px; height: 46px; background: var(--accent-light); color: var(--accent);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 1rem;
+    }
+    .facility-body h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: .5rem; }
+    .facility-body p { font-size: .88rem; color: var(--muted); line-height: 1.65; }
+    @media(max-width:900px){ .facilities-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:580px){ .facilities-grid { grid-template-columns: 1fr; } }
+
+    /* ─── STAFF ───────────────────────────────── */
+    #staff { padding: 7rem 0; }
+    .staff-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; margin-top: 3.5rem; }
+    .staff-card {
+      background: var(--white); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow);
+      text-align: center; transition: transform .3s, box-shadow .3s;
+    }
+    .staff-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .staff-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+    .staff-body { padding: 1.4rem; }
+    .staff-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; }
+    .staff-role { font-size: .82rem; color: var(--accent); font-weight: 600; margin-top: .25rem; }
+    .staff-bio { font-size: .82rem; color: var(--muted); margin-top: .6rem; line-height: 1.6; }
+    .staff-links { display: flex; justify-content: center; gap: .6rem; margin-top: 1rem; }
+    .staff-links a {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--primary-light); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; text-decoration: none; transition: background .2s, color .2s;
+    }
+    .staff-links a:hover { background: var(--primary); color: #fff; }
+    @media(max-width:900px){
+      .staff-grid { grid-template-columns: repeat(2,1fr); gap: 1.5rem; }
+    }
+    @media(max-width:540px){
+      .staff-grid { grid-template-columns: repeat(2,1fr); gap: 1rem; }
+      .staff-body { padding: 1rem .85rem; }
+      .staff-name { font-size: .92rem; }
+      .staff-role { font-size: .75rem; }
+      .staff-bio { display: none; }
+    }
+    @media(max-width:360px){
+      .staff-grid { grid-template-columns: 1fr; }
+      .staff-bio { display: block; }
+    }
+
+    /* ─── TESTIMONIALS ────────────────────────── */
+    #testimonials { padding: 7rem 0; background: var(--white); }
+    #testimonials .section-title { color: var(--dark); }
+    #testimonials .section-sub { color: var(--muted); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3.5rem; }
+    .testimonial-card {
+      background: var(--body);
+      border: 1px solid #e4e8f0;
+      border-radius: var(--radius); padding: 2rem;
+      transition: box-shadow .3s, transform .3s;
+    }
+    .testimonial-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .testimonial-stars { color: var(--gold); font-size: .95rem; letter-spacing: .1em; }
+    .testimonial-text { color: var(--muted); font-size: .95rem; line-height: 1.75; margin: 1.1rem 0; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: .9rem; margin-top: 1.4rem; }
+    .testimonial-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+    .testimonial-name { font-weight: 600; color: var(--dark); font-size: .92rem; }
+    .testimonial-role { font-size: .78rem; color: var(--muted); margin-top: .15rem; }
+    @media(max-width:900px){ .testimonials-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:560px){ .testimonials-grid { grid-template-columns: 1fr; } }
+
+    /* ─── CTA / REGISTER ─────────────────────── */
+    #register {
+      padding: 7rem 0;
+      background: linear-gradient(135deg, #080f1e 0%, #111827 55%, #0b1524 100%);
+      position: relative; overflow: hidden; text-align: center;
+    }
+    #register::before {
+      content: ''; position: absolute; top: -130px; right: -130px;
+      width: 550px; height: 550px;
+      background: radial-gradient(circle, rgba(26,82,199,.20) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    #register::after {
+      content: ''; position: absolute; bottom: -100px; left: -100px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(240,165,0,.10) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cta-inner {
+      position: relative; z-index: 2;
+      max-width: 720px; margin: 0 auto;
+    }
+    .cta-inner .section-title { color: #fff; }
+    .cta-inner .section-sub { color: rgba(255,255,255,.7); margin: .8rem auto 0; }
+    .cta-features {
+      margin: 2rem auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .7rem 2rem; text-align: left; max-width: 560px;
+    }
+    .cta-feat { display: flex; align-items: center; gap: .8rem; color: rgba(255,255,255,.8); font-size: .92rem; }
+    .cta-feat i { color: var(--gold); width: 18px; flex-shrink: 0; }
+    .cta-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; }
+    @media(max-width:540px){ .cta-features { grid-template-columns: 1fr; } }
+
+    /* ─── MODAL ───────────────────────────────── */
+    #applyModal {
+      display: none;
+      position: fixed; inset: 0; z-index: 9000;
+      align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    #applyModal.open { display: flex; }
+    .modal-backdrop {
+      position: absolute; inset: 0;
+      background: rgba(14,15,36,.75);
+      backdrop-filter: blur(8px);
+      animation: fadeIn .25s ease;
+    }
+    .modal-box {
+      position: relative; z-index: 2;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.6rem 2.8rem;
+      width: 100%; max-width: 640px;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 24px 80px rgba(0,0,0,.3);
+      animation: slideUp .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes fadeIn  { from { opacity: 0; }           to { opacity: 1; }           }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; margin-bottom: 1.8rem;
+    }
+    .modal-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem; font-weight: 700; color: var(--dark);
+      line-height: 1.2;
+    }
+    .modal-header p { font-size: .85rem; color: var(--muted); margin-top: .35rem; }
+    .modal-close {
+      width: 36px; height: 36px; min-width: 36px;
+      border-radius: 50%; border: none;
+      background: var(--primary-light); color: var(--primary);
+      font-size: 1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, color .2s;
+    }
+    .modal-close:hover { background: var(--primary); color: #fff; }
+    .modal-divider { height: 1px; background: #ecedf8; margin-bottom: 1.6rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .form-group label { font-size: .82rem; font-weight: 600; color: var(--text); }
+    .form-group input, .form-group select {
+      padding: .75rem 1rem;
+      border: 1.5px solid #dde3f0; border-radius: 10px;
+      font-size: .9rem; font-family: 'Inter', sans-serif;
+      outline: none; transition: border-color .2s;
+      background: #fff; color: var(--text);
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,160,40,.15); }
+    .form-submit { width: 100%; justify-content: center; }
+    @media(max-width:860px){ .cta-inner { max-width: 100%; } }
+    @media(max-width:560px){ .modal-box { padding: 2rem 1.5rem; } .form-row { grid-template-columns: 1fr; } }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    footer { background: #040a14; padding: 5rem 0 2rem; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-about-logo { display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; }
+    .footer-about-logo span { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: #fff; }
+    .footer-about-logo .icon {
+      width: 36px; height: 36px; background: var(--accent);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff; font-weight: 900; font-family: 'Playfair Display', serif;
+    }
+    .footer-about p { color: rgba(255,255,255,.45); font-size: .88rem; line-height: 1.7; }
+    .footer-social { display: flex; gap: .7rem; margin-top: 1.4rem; }
+    .footer-social a {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.55);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; text-decoration: none; transition: background .2s, color .2s, border-color .2s;
+    }
+    .footer-social a:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .footer-col h4 { color: #fff; font-size: .95rem; font-weight: 600; margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .65rem; }
+    .footer-col ul li a { color: rgba(255,255,255,.45); text-decoration: none; font-size: .88rem; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-contact li { color: rgba(255,255,255,.45); font-size: .88rem; display: flex; gap: .6rem; align-items: flex-start; }
+    .footer-contact li i { color: var(--accent); margin-top: .15rem; width: 14px; }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2rem; color: rgba(255,255,255,.3); font-size: .82rem;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    @media(max-width:860px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:500px){ .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">K</div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">Kingstone College</span>
+          <span class="nav-logo-tag">Excellence in Education</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#staff">Our Team</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#register">Admissions</a></li>
+      </ul>
+      <div class="nav-cta" id="navCta">
+        <button onclick="openModal()" class="btn btn-primary" style="padding:.65rem 1.4rem;font-size:.85rem;">
+          <i class="fa-solid fa-graduation-cap"></i> Apply Now
+        </button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ══════════════════════════════════════════ -->
+  <section id="hero">
+
+    <!-- Background slideshow -->
+    <div class="slides" id="slides">
+      <div class="slide active" style="background-image:url('https://images.pexels.com/photos/34526422/pexels-photo-34526422.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
+      <div class="slide"        style="background-image:url('https://images.pexels.com/photos/10043511/pexels-photo-10043511.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
+      <div class="slide"        style="background-image:url('https://images.pexels.com/photos/34162714/pexels-photo-34162714.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
+      <div class="slide"        style="background-image:url('https://images.pexels.com/photos/34211747/pexels-photo-34211747.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
+      <div class="slide"        style="background-image:url('https://images.pexels.com/photos/34526411/pexels-photo-34526411.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
+      <div class="slide"        style="background-image:url('https://images.pexels.com/photos/36188072/pexels-photo-36188072.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
+    </div>
+
+    <!-- Hero text — centered -->
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <i class="fa-solid fa-award"></i>
+        Ranked #1 Secondary School · Lagos, Nigeria
+      </div>
+      <h1 class="hero-title">
+        We Raise<br/>
+        <span class="line-accent">Africa's Boldest</span>
+        <span class="line-underline">Leaders</span>
+      </h1>
+      <p class="hero-desc">
+        Where rigorous academics meet inspiring spaces — giving every student the confidence, skills, and character to excel on the global stage.
+      </p>
+      <div class="hero-actions">
+        <button onclick="openModal()" class="btn btn-primary">
+          <i class="fa-solid fa-pen-to-square"></i> Register Your Child
+        </button>
+        <a href="#about" class="btn btn-outline-white">
+          <i class="fa-solid fa-circle-play"></i> Discover Our School
+        </a>
+      </div>
+    </div>
+
+    <!-- Mini stats pill -->
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>2,400+</strong><span>Students</span></div>
+      <div class="hero-stat"><strong>120</strong><span>Teachers</span></div>
+      <div class="hero-stat"><strong>98%</strong><span>WAEC Pass Rate</span></div>
+      <div class="hero-stat"><strong>26 Yrs</strong><span>Excellence</span></div>
+    </div>
+
+    <!-- Slide dots -->
+    <div class="slide-dots" id="slideDots">
+      <button class="dot active" data-i="0"></button>
+      <button class="dot" data-i="1"></button>
+      <button class="dot" data-i="2"></button>
+      <button class="dot" data-i="3"></button>
+      <button class="dot" data-i="4"></button>
+      <button class="dot" data-i="5"></button>
+    </div>
+
+  </section>
+
+  <!-- ═══ STATS ══════════════════════════════════════════ -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-num" data-target="2400">0</div>
+          <div class="stat-label">Students Enrolled</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item reveal" style="transition-delay:.1s">
+          <div class="stat-num" data-target="120">0</div>
+          <div class="stat-label">Qualified Teachers</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item reveal" style="transition-delay:.2s">
+          <div class="stat-num" data-target="26">0</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item reveal" style="transition-delay:.3s">
+          <div class="stat-num" data-target="98">0</div>
+          <div class="stat-label">% WAEC Pass Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ABOUT ══════════════════════════════════════════ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal">
+          <img class="about-img-main"
+            src="https://images.pexels.com/photos/34526427/pexels-photo-34526427.jpeg?auto=compress&cs=tinysrgb&w=900"
+            alt="Students in a classroom" />
+          <div class="about-img-badge">
+            <strong>26+</strong>
+            <span>Years of<br/>Excellence</span>
+          </div>
+        </div>
+        <div class="reveal" style="transition-delay:.15s">
+          <span class="chip">Who We Are</span>
+          <h2 class="section-title">A Legacy Built on<br/>Academic Excellence</h2>
+          <p class="section-sub" style="max-width:100%">
+            Kingstone College is a premier institution committed to holistic development — combining rigorous academics with character formation, sports, arts, and technology to raise well-rounded graduates.
+          </p>
+          <div class="about-points">
+            <div class="about-point">
+              <div class="about-point-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div>
+                <h4>Rigorous Academic Programme</h4>
+                <p>WAEC, NECO & A-Level curricula taught by experienced, certified educators.</p>
+              </div>
+            </div>
+            <div class="about-point">
+              <div class="about-point-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div>
+                <h4>Safe & Secure Campus</h4>
+                <p>24/7 security, CCTV-monitored facilities, and a gated residential campus.</p>
+              </div>
+            </div>
+            <div class="about-point">
+              <div class="about-point-icon"><i class="fa-solid fa-users"></i></div>
+              <div>
+                <h4>Small Class Sizes</h4>
+                <p>Maximum 25 students per class ensures personalised attention for every learner.</p>
+              </div>
+            </div>
+          </div>
+          <a href="#register" class="btn btn-primary" style="margin-top:2rem;">
+            Learn More About Us <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FACILITIES ═════════════════════════════════════ -->
+  <section id="facilities">
+    <div class="container">
+      <div style="text-align:center" class="reveal">
+        <span class="chip">Our Facilities</span>
+        <h2 class="section-title">World-Class Learning Spaces</h2>
+        <p class="section-sub" style="margin:0 auto">Every space on our campus is designed to inspire curiosity, creativity, and a love for learning.</p>
+      </div>
+      <div class="facilities-grid">
+        <div class="facility-card reveal" style="transition-delay:.05s">
+          <img class="facility-img" src="https://images.pexels.com/photos/10043511/pexels-photo-10043511.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Playground" />
+          <div class="facility-body">
+            <div class="facility-icon"><i class="fa-solid fa-futbol"></i></div>
+            <h3>Outdoor Playground</h3>
+            <p>Sprawling sports fields with a football pitch, basketball and volleyball courts, and a dedicated play area for junior students.</p>
+          </div>
+        </div>
+        <div class="facility-card reveal" style="transition-delay:.1s">
+          <img class="facility-img" src="https://images.pexels.com/photos/33920046/pexels-photo-33920046.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Science Laboratory" />
+          <div class="facility-body">
+            <div class="facility-icon"><i class="fa-solid fa-flask"></i></div>
+            <h3>Science Laboratory</h3>
+            <p>Fully equipped Physics, Chemistry, and Biology labs where students conduct real experiments from JSS1 through SS3.</p>
+          </div>
+        </div>
+        <div class="facility-card reveal" style="transition-delay:.15s">
+          <img class="facility-img" src="https://images.pexels.com/photos/5965565/pexels-photo-5965565.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Computer Room" />
+          <div class="facility-body">
+            <div class="facility-icon"><i class="fa-solid fa-computer"></i></div>
+            <h3>ICT Computer Room</h3>
+            <p>High-speed internet, 60 modern desktops, and dedicated coding and robotics sessions preparing students for the digital world.</p>
+          </div>
+        </div>
+        <div class="facility-card reveal" style="transition-delay:.2s">
+          <img class="facility-img" src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80" alt="Library" />
+          <div class="facility-body">
+            <div class="facility-icon"><i class="fa-solid fa-book"></i></div>
+            <h3>Resource Library</h3>
+            <p>Over 15,000 curated titles, digital e-library access, quiet reading zones, and a dedicated research room for independent study.</p>
+          </div>
+        </div>
+        <div class="facility-card reveal" style="transition-delay:.25s">
+          <img class="facility-img" src="https://images.pexels.com/photos/34526414/pexels-photo-34526414.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Instructional Materials" />
+          <div class="facility-body">
+            <div class="facility-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h3>Instructional Materials</h3>
+            <p>Interactive smart boards, audio-visual aids, 3D models, maps, and STEM kits making every lesson visual, engaging, and memorable.</p>
+          </div>
+        </div>
+        <div class="facility-card reveal" style="transition-delay:.3s">
+          <img class="facility-img" src="https://images.pexels.com/photos/36834057/pexels-photo-36834057.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Assembly Hall" />
+          <div class="facility-body">
+            <div class="facility-icon"><i class="fa-solid fa-people-roof"></i></div>
+            <h3>Multi-Purpose Hall</h3>
+            <p>A 1,200-seat auditorium for assemblies, talent shows, cultural events, debates, and graduation — the heart of student life at Kingstone College.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STAFF ═══════════════════════════════════════════ -->
+  <section id="staff">
+    <div class="container">
+      <div style="text-align:center" class="reveal">
+        <span class="chip">Leadership Team</span>
+        <h2 class="section-title">Meet the People Behind Our Success</h2>
+        <p class="section-sub" style="margin:0 auto">Our management team brings decades of educational expertise, passion, and dedication to every child's growth.</p>
+      </div>
+      <div class="staff-grid">
+        <div class="staff-card reveal" style="transition-delay:.05s">
+          <img class="staff-img" src="https://www.shutterstock.com/image-photo/official-portrait-woman-passport-photo-600nw-2370794875.jpg" alt="Principal" />
+          <div class="staff-body">
+            <div class="staff-name">Dr. Amaka Okonkwo</div>
+            <div class="staff-role">School Principal</div>
+            <p class="staff-bio">PhD in Education (University of Lagos). 22 years in secondary school leadership driving inclusive, results-focused pedagogy.</p>
+            <div class="staff-links">
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="staff-card reveal" style="transition-delay:.1s">
+          <img class="staff-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN6MfZ6uN39kPQxQPrCrlgrrGm1VIEKzbmjg&s" alt="Vice Principal" />
+          <div class="staff-body">
+            <div class="staff-name">Mr. Chukwuemeka Eze</div>
+            <div class="staff-role">Vice Principal — Academics</div>
+            <p class="staff-bio">M.Ed Mathematics. Oversees curriculum delivery, teacher training, and the school's consistently top WAEC performance.</p>
+            <div class="staff-links">
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="staff-card reveal" style="transition-delay:.15s">
+          <img class="staff-img" src="https://images.pexels.com/photos/29852895/pexels-photo-29852895/free-photo-of-professional-corporate-headshot-of-smiling-woman.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="Director of Admissions" />
+          <div class="staff-body">
+            <div class="staff-name">Mrs. Folake Adeleke</div>
+            <div class="staff-role">Director of Admissions</div>
+            <p class="staff-bio">15 years guiding families through enrolment. Passionate about access, diversity, and finding the right fit for every student.</p>
+            <div class="staff-links">
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="staff-card reveal" style="transition-delay:.2s">
+          <img class="staff-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSueiz9vwjy65bMJlNX54dYGdSQmTVl-DPGoQ&s" alt="Dean of Students" />
+          <div class="staff-body">
+            <div class="staff-name">Mr. Babatunde Salami</div>
+            <div class="staff-role">Dean of Student Affairs</div>
+            <p class="staff-bio">Counselling psychologist and sports enthusiast. Leads welfare, co-curriculars, and the school's mentorship programme.</p>
+            <div class="staff-links">
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TESTIMONIALS ═══════════════════════════════════ -->
+  <section id="testimonials">
+    <div class="container">
+      <div style="text-align:center" class="reveal">
+        <span class="chip">Testimonials</span>
+        <h2 class="section-title">Words From Our Community</h2>
+        <p class="section-sub" style="margin:0 auto;color:rgba(255,255,255,.55)">Parents, alumni, and students share their Kingstone College experience.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal" style="transition-delay:.05s">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The transformation in my daughter since joining Kingstone College has been remarkable. She is more confident, more curious, and her WAEC result was outstanding. This school truly walks its talk."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=100&q=80" alt="Mrs. Ngozi Ibe" />
+            <div>
+              <div class="testimonial-name">Mrs. Ngozi Ibe</div>
+              <div class="testimonial-role">Parent — JSS3 Student</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:.1s">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I graduated from Kingstone College in 2019 and went on to study Engineering at UI. The foundation I got here — especially the science labs and ICT room — gave me an unbeatable edge in university."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=100&q=80" alt="Chidi Nwachukwu" />
+            <div>
+              <div class="testimonial-name">Chidi Nwachukwu</div>
+              <div class="testimonial-role">Alumni — Class of 2019</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:.15s">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Our teachers make learning so fun here. The science lab and coding classes are my favourites. I can already build websites and I am only in SS2! Kingstone College changed everything for me."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1595152452543-e5fc28ebc2b8?auto=format&fit=crop&w=100&q=80" alt="Temi Adeyemi" />
+            <div>
+              <div class="testimonial-name">Temi Adeyemi</div>
+              <div class="testimonial-role">Current Student — SS2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ REGISTER / CTA ════════════════════════════════= -->
+  <section id="register">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <span class="chip" style="background:rgba(240,165,0,.15);color:#F0A500;">2025/2026 Admissions Open</span>
+        <h2 class="section-title">Give Your Child the Best Start in Life</h2>
+        <p class="section-sub">Spaces are limited. Secure your child's admission today and begin a journey that transforms potential into greatness.</p>
+        <div class="cta-features">
+          <div class="cta-feat"><i class="fa-solid fa-check-circle"></i> Entrance examination support &amp; guidance</div>
+          <div class="cta-feat"><i class="fa-solid fa-check-circle"></i> Scholarships for exceptional candidates</div>
+          <div class="cta-feat"><i class="fa-solid fa-check-circle"></i> Day &amp; boarding options available</div>
+          <div class="cta-feat"><i class="fa-solid fa-check-circle"></i> Campus tours every Saturday 10am–12pm</div>
+        </div>
+        <div class="cta-actions">
+          <button onclick="openModal()" class="btn btn-accent" style="font-size:1rem;padding:1rem 2.4rem;">
+            <i class="fa-solid fa-pen-to-square"></i> Apply for Admission
+          </button>
+          <a href="#about" class="btn btn-outline-white" style="font-size:1rem;padding:1rem 2.4rem;">
+            <i class="fa-solid fa-circle-info"></i> Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ APPLICATION MODAL ══════════════════════════════ -->
+  <div id="applyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">Apply for Admission</h3>
+          <p>Fill in the details below and our admissions team will reach out within 24 hours.</p>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-divider"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Parent / Guardian Name</label>
+          <input type="text" placeholder="e.g. Mrs. Adaeze Obi" />
+        </div>
+        <div class="form-group">
+          <label>Student's Name</label>
+          <input type="text" placeholder="e.g. Chukwudi Obi" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+234 800 000 0000" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Class Applying For</label>
+          <select>
+            <option value="">Select class</option>
+            <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+            <option>SS 1</option><option>SS 2</option><option>SS 3</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred School Type</label>
+          <select>
+            <option value="">Select type</option>
+            <option>Day School</option>
+            <option>Boarding School</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Additional Message (optional)</label>
+        <textarea placeholder="Any questions or special requirements…" rows="3"
+          style="padding:.75rem 1rem;border:1.5px solid #dde3f0;border-radius:10px;font-size:.9rem;font-family:'Inter',sans-serif;outline:none;resize:vertical;transition:border-color .2s;color:var(--text);"
+          onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='#dde3f0'"></textarea>
+      </div>
+      <button class="btn btn-accent form-submit" onclick="handleSubmit(event)" style="margin-top:.5rem;">
+        <i class="fa-solid fa-paper-plane"></i> Submit Application
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-about-logo">
+            <div class="icon">K</div>
+            <span>Kingstone College</span>
+          </div>
+          <p>Nurturing excellence, character, and a lifelong love of learning for over two decades. Proudly Nigerian. Globally competitive.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+            <li><a href="#staff">Our Team</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#register">Admissions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Academics</h4>
+          <ul>
+            <li><a href="#">Junior Secondary</a></li>
+            <li><a href="#">Senior Secondary</a></li>
+            <li><a href="#">Science &amp; Tech</a></li>
+            <li><a href="#">Arts &amp; Humanities</a></li>
+            <li><a href="#">Co-Curriculars</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot"></i> 14 Excellence Drive, Lekki Phase 1, Lagos, Nigeria</li>
+            <li style="margin-top:.6rem"><i class="fa-solid fa-phone"></i> +234 901 234 5678</li>
+            <li style="margin-top:.6rem"><i class="fa-solid fa-envelope"></i> info@apexsecondary.edu.ng</li>
+            <li style="margin-top:.6rem"><i class="fa-solid fa-clock"></i> Mon – Fri: 7:30am – 4:30pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Kingstone College. All rights reserved.</span>
+        <span>Designed with ♥ in Nigeria</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ TOAST ══════════════════════════════════════════ -->
+  <div id="toast" style="
+    position:fixed; bottom:2rem; right:2rem; z-index:9999;
+    background:var(--accent); color:#fff; padding:1rem 1.8rem;
+    border-radius:12px; font-size:.9rem; font-weight:600;
+    box-shadow:0 8px 32px rgba(0,0,0,.25);
+    transform:translateY(120px); opacity:0;
+    transition:all .4s cubic-bezier(.34,1.56,.64,1);
+    display:flex; align-items:center; gap:.7rem;
+  ">
+    <i class="fa-solid fa-circle-check" style="font-size:1.1rem"></i>
+    Application submitted! We will contact you shortly.
+  </div>
+
+  <script>
+    /* ── Navbar scroll ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ── Mobile menu ── */
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    const navCta    = document.getElementById('navCta');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      navCta.classList.toggle('open');
+      hamburger.innerHTML = navLinks.classList.contains('open')
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navCta.classList.remove('open');
+        hamburger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    /* ── Hero slideshow ── */
+    (function() {
+      const slides    = document.querySelectorAll('.slide');
+      const dots      = document.querySelectorAll('.dot');
+      let   current   = 0;
+      let   timer     = null;
+
+      function goTo(n) {
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+      }
+
+      function next() { goTo(current + 1); }
+
+      function start() { timer = setInterval(next, 6000); }
+      function stop()  { clearInterval(timer); }
+
+      start();
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          stop();
+          goTo(+dot.dataset.i);
+          start();
+        });
+      });
+    })();
+
+    /* ── Scroll reveal ── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ── Counter animation ── */
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = +el.dataset.target;
+        const suffix = target === 98 ? '%' : '+';
+        let cur = 0;
+        const step = target / 60;
+        const tick = () => {
+          cur = Math.min(cur + step, target);
+          el.textContent = Math.floor(cur) + suffix;
+          if (cur < target) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-num[data-target]').forEach(el => counterObserver.observe(el));
+
+    /* ── Modal ── */
+    function openModal() {
+      const m = document.getElementById('applyModal');
+      m.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => m.querySelector('input').focus(), 50);
+    }
+    function closeModal() {
+      const m = document.getElementById('applyModal');
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    /* ── Form submit ── */
+    function handleSubmit(e) {
+      e.preventDefault();
+      closeModal();
+      const toast = document.getElementById('toast');
+      toast.style.transform = 'translateY(0)';
+      toast.style.opacity   = '1';
+      setTimeout(() => {
+        toast.style.transform = 'translateY(120px)';
+        toast.style.opacity   = '0';
+      }, 4500);
+    }
+  </script>
+</body>
+</html>
